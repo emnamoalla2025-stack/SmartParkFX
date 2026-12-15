@@ -25,6 +25,14 @@ import java.util.ArrayList;
         this.setEmail(email);
     }
 
+    public static ArrayList<Etudiant> getListeEtudiants() {
+        return ListeEtudiants;
+    }
+
+    public static void setListeEtudiants(ArrayList<Etudiant> listeEtudiants) {
+        ListeEtudiants = listeEtudiants;
+    }
+
 
     //L'ENCAPSULATION
     public String getNom() {
@@ -104,14 +112,14 @@ import java.util.ArrayList;
             System.out.println("Rempli les données de l'etudiant!");
             return false;
         }
-        for (Etudiant et : ListeEtudiants) {
+        for (Etudiant et : getListeEtudiants()) {
             if (et.getCIN().equals(e.getCIN())) {
                 System.out.println("Cet etudiant existe deja !");
                 return false;
             }
         }
 
-        ListeEtudiants.add(e);
+        getListeEtudiants().add(e);
         System.out.println("Etudiant ajouté avec succes!");
         return true;
     }
@@ -119,7 +127,7 @@ import java.util.ArrayList;
 
     //METHODE MODIFIER ETUDIANT
     public static void mod_etudiant(String CIN, String nouv_nom, String nouv_prenom, String nouv_email, String nouv_tel) {
-        for (Etudiant e : ListeEtudiants) {
+        for (Etudiant e : getListeEtudiants()) {
             if (e.getCIN().equals(CIN)) {
                 e.setNom(nouv_nom);
                 e.setPrenom(nouv_prenom);
@@ -136,9 +144,9 @@ import java.util.ArrayList;
 
     //METHODE SUPPRIMER ETUDIANT
     public static void supp_etudiant(Etudiant e) {
-        for (Etudiant et : ListeEtudiants) {
+        for (Etudiant et : getListeEtudiants()) {
             if (et.getCIN().equals(e.getCIN())) {
-                ListeEtudiants.remove(et);
+                getListeEtudiants().remove(et);
                 System.out.println("Etudiant supprimé avec succès!");
                 return;
             }
@@ -166,7 +174,7 @@ import java.util.ArrayList;
     //METHODE AFFICHER ETUDIANT (en utilisant methode toString())
     public static void aff_etudiant(Etudiant e) {
 
-        for (Etudiant et : ListeEtudiants) {
+        for (Etudiant et : getListeEtudiants()) {
             if (et.getCIN().equals(e.getCIN())) {
                 System.out.println(et.toString());
                 return;
