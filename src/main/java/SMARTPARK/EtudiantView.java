@@ -2,7 +2,7 @@ package SMARTPARK;
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.layout.*;  
 
     public class EtudiantView {
 
